@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="ascii">
+<title>Enterprise Network Segmentation: ZPF, Extended ACLs and AAA/TACACS+</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0b1017;
+  }
+  svg {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    background: #0b1017;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cisco Enterprise ZPF and AAA Network Topology">
+
+    <defs>
+      <pattern id="bg-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+        <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#182230" stroke-width="1"/>
+      </pattern>
+      <radialGradient id="glow-blue" cx="25%" cy="22%" r="48%">
+        <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#0b1017" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glow-emerald" cx="76%" cy="74%" r="48%">
+        <stop offset="0%" stop-color="#059669" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#0b1017" stop-opacity="0"/>
+      </radialGradient>
+      <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fb7185"/>
+      </marker>
+    </defs>
+
+    <!-- Canvas Background -->
+    <rect x="0" y="0" width="1920" height="1080" fill="#0b1017"/>
+    <rect x="0" y="0" width="1920" height="1080" fill="url(#bg-grid)" opacity="0.5"/>
+    <rect x="0" y="0" width="1920" height="1080" fill="url(#glow-blue)"/>
+    <rect x="0" y="0" width="1920" height="1080" fill="url(#glow-emerald)"/>
+    
+
+    <!-- Header -->
+    <text x="64" y="84" fill="#f1f5f9" font-family="DejaVu Sans, Liberation Sans, sans-serif"
+          font-size="33" font-weight="700" letter-spacing="0.4">Enterprise Network Segmentation: ZPF, Extended ACLs &amp; AAA/TACACS+</text>
+    <text x="64" y="114" fill="#8ca2ba" font-family="DejaVu Sans Mono, Liberation Mono, monospace"
+          font-size="15" letter-spacing="0.3">Cisco Packet Tracer Architecture | Zone-Based Firewall, DMZ, VoIP, Syslog &amp; PAT/NAT Overload</text>
+    <rect x="1508" y="64" width="186" height="32" rx="8" fill="#131b26" stroke="#2c3e55" stroke-width="1.3"/>
+    <text x="1601" y="85" text-anchor="middle" fill="#fb7185" font-family="DejaVu Sans Mono, Liberation Mono, monospace"
+          font-size="12.5" font-weight="700">RFC 5737 EXTERNAL</text>
+    <rect x="1708" y="64" width="148" height="32" rx="8" fill="#131b26" stroke="#2c3e55" stroke-width="1.3"/>
+    <text x="1782" y="85" text-anchor="middle" fill="#34d399" font-family="DejaVu Sans Mono, Liberation Mono, monospace"
+          font-size="12.5" font-weight="700">STATIC SVG</text>
+    <line x1="64" y1="132" x2="1856" y2="132" stroke="#223044" stroke-width="1.8"/>
+    
+
+    <!-- Zone: SALES (INSIDE) -->
+    <rect x="64" y="160" width="480" height="326" rx="14" fill="#131b26" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.72"/>
+    <rect x="64" y="160" width="480" height="52" rx="14" fill="#172738"/>
+    <rect x="64" y="198" width="480" height="14" fill="#172738"/>
+    <line x1="64" y1="212" x2="544" y2="212" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="88" cy="186" r="5" fill="#38bdf8"/>
+    <text x="103" y="191" fill="#e2f2fe" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.4">SALES (INSIDE)</text>
+    <text x="526" y="190" text-anchor="end" fill="#7dd3fc" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">192.168.1.0/24 | GW 192.168.1.1/24</text>
+    
+
+    <!-- Zone: MANAGERS (INSIDE) -->
+    <rect x="64" y="532" width="480" height="330" rx="14" fill="#131b26" stroke="#f59e0b" stroke-width="1.8" stroke-opacity="0.72"/>
+    <rect x="64" y="532" width="480" height="52" rx="14" fill="#26221a"/>
+    <rect x="64" y="570" width="480" height="14" fill="#26221a"/>
+    <line x1="64" y1="584" x2="544" y2="584" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="88" cy="558" r="5" fill="#f59e0b"/>
+    <text x="103" y="563" fill="#fef3c7" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.4">MANAGERS (INSIDE)</text>
+    <text x="526" y="562" text-anchor="end" fill="#fcd34d" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">192.168.2.0/24 | GW 192.168.2.1/24</text>
+    
+
+    <!-- Zone: SERVER (DMZ) -->
+    <rect x="896" y="160" width="388" height="292" rx="14" fill="#131b26" stroke="#34d399" stroke-width="1.8" stroke-opacity="0.72"/>
+    <rect x="896" y="160" width="388" height="52" rx="14" fill="#142926"/>
+    <rect x="896" y="198" width="388" height="14" fill="#142926"/>
+    <line x1="896" y1="212" x2="1284" y2="212" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="920" cy="186" r="5" fill="#34d399"/>
+    <text x="935" y="191" fill="#d1fae5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.4">SERVER (DMZ)</text>
+    <text x="1266" y="190" text-anchor="end" fill="#6ee7b7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.5">192.168.4.0/24 | GW .4.1/24</text>
+    
+
+    <!-- Zone: AAA / MGMT -->
+    <rect x="896" y="568" width="388" height="294" rx="14" fill="#131b26" stroke="#60a5fa" stroke-width="1.8" stroke-opacity="0.72"/>
+    <rect x="896" y="568" width="388" height="52" rx="14" fill="#18243b"/>
+    <rect x="896" y="606" width="388" height="14" fill="#18243b"/>
+    <line x1="896" y1="620" x2="1284" y2="620" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="920" cy="594" r="5" fill="#60a5fa"/>
+    <text x="935" y="599" fill="#dbeafe" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="16" font-weight="700" letter-spacing="0.5">AAA / MGMT</text>
+    <text x="1266" y="599" text-anchor="end" fill="#93c5fd" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12">TACACS+ &amp; Syslog</text>
+    
+
+    <!-- Zone: WAN EDGE & EXTERNAL -->
+    <rect x="1396" y="160" width="460" height="702" rx="14" fill="#131b26" stroke="#fb7185" stroke-width="1.8" stroke-opacity="0.72"/>
+    <rect x="1396" y="160" width="460" height="52" rx="14" fill="#2a1b24"/>
+    <rect x="1396" y="198" width="460" height="14" fill="#2a1b24"/>
+    <line x1="1396" y1="212" x2="1856" y2="212" stroke="#fb7185" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="1420" cy="186" r="5" fill="#fb7185"/>
+    <text x="1435" y="191" fill="#ffe4e6" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="16" font-weight="700" letter-spacing="0.5">WAN EDGE &amp; EXTERNAL</text>
+    <text x="1838" y="191" text-anchor="end" fill="#fda4af" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12">RFC 5737 Ranges</text>
+    
+
+    <rect x="652" y="160" width="184" height="702" rx="14" fill="#0f1621" stroke="#2c4159" stroke-width="1.4" stroke-dasharray="6,5"/>
+    <text x="744" y="191" text-anchor="middle" fill="#89a2be" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12.5" font-weight="700" letter-spacing="0.8">CORE TRANSIT</text>
+    
+
+    <!-- SALES internal links -->
+    <g stroke="#38bdf8" stroke-width="2" fill="none" stroke-opacity="0.88">
+      <line x1="196" y1="252" x2="296" y2="252"/>
+      <line x1="196" y1="338" x2="296" y2="338"/>
+      <line x1="196" y1="424" x2="296" y2="424"/>
+      <line x1="296" y1="252" x2="296" y2="424"/>
+      <line x1="296" y1="350" x2="394" y2="350"/>
+    </g>
+
+    <!-- SALES Switch0 -> Router2 -->
+    <line x1="478" y1="350" x2="704" y2="350" stroke="#38bdf8" stroke-width="2.6"/>
+
+    <!-- MANAGERS internal links -->
+    <g stroke="#f59e0b" stroke-width="2" fill="none" stroke-opacity="0.88">
+      <line x1="184" y1="636" x2="246" y2="636"/>
+      <polyline points="316,636 350,636 350,718"/>
+      <line x1="184" y1="782" x2="246" y2="782"/>
+      <polyline points="316,782 350,782 350,718"/>
+      <line x1="350" y1="718" x2="394" y2="718"/>
+    </g>
+
+    <!-- MANAGERS Switch1 -> Router3 -->
+    <line x1="478" y1="718" x2="704" y2="718" stroke="#f59e0b" stroke-width="2.6"/>
+
+    <!-- Core Vertical Transit: Router2 <-> Router3 (starts cleanly below Router2 label) -->
+    <line x1="744" y1="422" x2="744" y2="692" stroke="#64748b" stroke-width="3.2"/>
+
+    <!-- Router2 -> SERVER (DMZ) Server0 -->
+    <line x1="784" y1="350" x2="1058" y2="350" stroke="#34d399" stroke-width="2.6"/>
+
+    <!-- Router3 -> AAA Switch2 -> TACACS+ & Syslog -->
+    <line x1="784" y1="718" x2="938" y2="718" stroke="#60a5fa" stroke-width="2.6"/>
+    <g stroke="#60a5fa" stroke-width="2" fill="none" stroke-opacity="0.88">
+      <line x1="1022" y1="718" x2="1074" y2="718"/>
+      <line x1="1074" y1="670" x2="1074" y2="778"/>
+      <line x1="1074" y1="670" x2="1146" y2="670"/>
+      <line x1="1074" y1="778" x2="1146" y2="778"/>
+    </g>
+
+    <!-- Core Transit Horizontal Corridor -> EDGE-ROUTER -->
+    <polyline points="744,510 1344,510 1344,316 1586,316" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-coral)"/>
+
+    <!-- WAN Vertical Flow inside WAN EDGE & EXTERNAL (stops cleanly outside text labels) -->
+    <line x1="1626" y1="390" x2="1626" y2="514" stroke="#fb7185" stroke-width="2.8"/>
+    <line x1="1626" y1="612" x2="1626" y2="708" stroke="#fb7185" stroke-width="2.8"/>
+    
+<g transform="translate(162,250)"><rect x="-28" y="-22" width="42" height="27" rx="3" fill="#0e1722" stroke="#38bdf8" stroke-width="1.6" opacity="0.55"/><rect x="-18" y="-14" width="46" height="30" rx="3.5" fill="#162638" stroke="#38bdf8" stroke-width="2"/><rect x="-12" y="-8" width="34" height="18" rx="1.5" fill="#0b1522" stroke="#38bdf8" stroke-width="1" opacity="0.8"/><line x1="5" y1="16" x2="5" y2="23" stroke="#38bdf8" stroke-width="2.2"/><line x1="-8" y1="23" x2="18" y2="23" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/></g>
+<text x="162" y="294" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700">PC1 - PC3</text>
+<g transform="translate(162,338)"><rect x="-15" y="-20" width="30" height="14" rx="2" fill="#0e1722" stroke="#38bdf8" stroke-width="1.8"/><rect x="-24" y="-8" width="48" height="22" rx="4" fill="#162638" stroke="#38bdf8" stroke-width="2"/><rect x="-14" y="6" width="28" height="14" rx="1.5" fill="#0b1522" stroke="#38bdf8" stroke-width="1.6"/><circle cx="14" cy="-1" r="2.2" fill="#34d399"/><line x1="-9" y1="11" x2="9" y2="11" stroke="#38bdf8" stroke-width="1.3" opacity="0.7"/><line x1="-9" y1="15" x2="5" y2="15" stroke="#38bdf8" stroke-width="1.3" opacity="0.7"/></g>
+<text x="162" y="382" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700">Printer0</text>
+<g transform="translate(162,424)"><rect x="-20" y="-17" width="40" height="36" rx="5" fill="#162638" stroke="#38bdf8" stroke-width="2"/><rect x="-10" y="-11" width="23" height="12" rx="1.5" fill="#0b1522" stroke="#38bdf8" stroke-width="1.3"/><rect x="-25" y="-15" width="9" height="32" rx="4" fill="#1e3249" stroke="#38bdf8" stroke-width="1.9"/><circle cx="-6" cy="6" r="1.4" fill="#38bdf8" opacity="0.8"/><circle cx="0" cy="6" r="1.4" fill="#38bdf8" opacity="0.8"/><circle cx="6" cy="6" r="1.4" fill="#38bdf8" opacity="0.8"/><circle cx="-6" cy="11" r="1.4" fill="#38bdf8" opacity="0.8"/><circle cx="0" cy="11" r="1.4" fill="#38bdf8" opacity="0.8"/><circle cx="6" cy="11" r="1.4" fill="#38bdf8" opacity="0.8"/></g>
+<text x="162" y="468" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700">7960 IP Phone0</text>
+<g transform="translate(436,350)"><rect x="-42" y="-20" width="84" height="40" rx="6" fill="#162638" stroke="#38bdf8" stroke-width="2.2"/><line x1="-28" y1="-7" x2="26" y2="-7" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><polyline points="20,-12 27,-7 20,-2" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="28" y1="0" x2="-26" y2="0" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><polyline points="-20,-5 -27,0 -20,5" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-30" y="8" width="6" height="5" rx="1" fill="#38bdf8" opacity="0.75"/><rect x="-20" y="8" width="6" height="5" rx="1" fill="#38bdf8" opacity="0.75"/><rect x="-10" y="8" width="6" height="5" rx="1" fill="#38bdf8" opacity="0.75"/><rect x="0" y="8" width="6" height="5" rx="1" fill="#38bdf8" opacity="0.75"/><rect x="10" y="8" width="6" height="5" rx="1" fill="#38bdf8" opacity="0.75"/><rect x="20" y="8" width="6" height="5" rx="1" fill="#38bdf8" opacity="0.75"/></g>
+<text x="436" y="392" text-anchor="middle" fill="#e2f2fe" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Switch0</text>
+<text x="436" y="410" text-anchor="middle" fill="#7dd3fc" font-family="DejaVu Sans Mono, monospace" font-size="11.5">Access Layer</text>
+<g transform="translate(148,636)"><rect x="-28" y="-22" width="42" height="27" rx="3" fill="#0e1722" stroke="#f59e0b" stroke-width="1.6" opacity="0.55"/><rect x="-18" y="-14" width="46" height="30" rx="3.5" fill="#162638" stroke="#f59e0b" stroke-width="2"/><rect x="-12" y="-8" width="34" height="18" rx="1.5" fill="#0b1522" stroke="#f59e0b" stroke-width="1" opacity="0.8"/><line x1="5" y1="16" x2="5" y2="23" stroke="#f59e0b" stroke-width="2.2"/><line x1="-8" y1="23" x2="18" y2="23" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/></g>
+<text x="148" y="680" text-anchor="middle" fill="#fef3c7" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700">PC4 - PC6</text>
+<g transform="translate(282,636)"><rect x="-22" y="-18" width="44" height="28" rx="3" fill="#162638" stroke="#f59e0b" stroke-width="2"/><rect x="-17" y="-13" width="34" height="18" rx="1.5" fill="#0b1522" opacity="0.9"/><path d="M-30,12 L30,12 L25,20 L-25,20 Z" fill="#1e2d40" stroke="#f59e0b" stroke-width="1.8" stroke-linejoin="round"/></g>
+<text x="282" y="680" text-anchor="middle" fill="#fef3c7" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700">Laptop0</text>
+<g transform="translate(148,782)"><rect x="-15" y="-20" width="30" height="14" rx="2" fill="#0e1722" stroke="#f59e0b" stroke-width="1.8"/><rect x="-24" y="-8" width="48" height="22" rx="4" fill="#162638" stroke="#f59e0b" stroke-width="2"/><rect x="-14" y="6" width="28" height="14" rx="1.5" fill="#0b1522" stroke="#f59e0b" stroke-width="1.6"/><circle cx="14" cy="-1" r="2.2" fill="#34d399"/><line x1="-9" y1="11" x2="9" y2="11" stroke="#f59e0b" stroke-width="1.3" opacity="0.7"/><line x1="-9" y1="15" x2="5" y2="15" stroke="#f59e0b" stroke-width="1.3" opacity="0.7"/></g>
+<text x="148" y="826" text-anchor="middle" fill="#fef3c7" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700">Printer1</text>
+<g transform="translate(282,782)"><rect x="-20" y="-17" width="40" height="36" rx="5" fill="#162638" stroke="#f59e0b" stroke-width="2"/><rect x="-10" y="-11" width="23" height="12" rx="1.5" fill="#0b1522" stroke="#f59e0b" stroke-width="1.3"/><rect x="-25" y="-15" width="9" height="32" rx="4" fill="#1e3249" stroke="#f59e0b" stroke-width="1.9"/><circle cx="-6" cy="6" r="1.4" fill="#f59e0b" opacity="0.8"/><circle cx="0" cy="6" r="1.4" fill="#f59e0b" opacity="0.8"/><circle cx="6" cy="6" r="1.4" fill="#f59e0b" opacity="0.8"/><circle cx="-6" cy="11" r="1.4" fill="#f59e0b" opacity="0.8"/><circle cx="0" cy="11" r="1.4" fill="#f59e0b" opacity="0.8"/><circle cx="6" cy="11" r="1.4" fill="#f59e0b" opacity="0.8"/></g>
+<text x="282" y="826" text-anchor="middle" fill="#fef3c7" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700">7960 IP Phone1</text>
+<g transform="translate(436,718)"><rect x="-42" y="-20" width="84" height="40" rx="6" fill="#262119" stroke="#f59e0b" stroke-width="2.2"/><line x1="-28" y1="-7" x2="26" y2="-7" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><polyline points="20,-12 27,-7 20,-2" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="28" y1="0" x2="-26" y2="0" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><polyline points="-20,-5 -27,0 -20,5" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-30" y="8" width="6" height="5" rx="1" fill="#f59e0b" opacity="0.75"/><rect x="-20" y="8" width="6" height="5" rx="1" fill="#f59e0b" opacity="0.75"/><rect x="-10" y="8" width="6" height="5" rx="1" fill="#f59e0b" opacity="0.75"/><rect x="0" y="8" width="6" height="5" rx="1" fill="#f59e0b" opacity="0.75"/><rect x="10" y="8" width="6" height="5" rx="1" fill="#f59e0b" opacity="0.75"/><rect x="20" y="8" width="6" height="5" rx="1" fill="#f59e0b" opacity="0.75"/></g>
+<text x="436" y="760" text-anchor="middle" fill="#fef3c7" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Switch1</text>
+<text x="436" y="778" text-anchor="middle" fill="#fcd34d" font-family="DejaVu Sans Mono, monospace" font-size="11.5">Access Layer</text>
+<g transform="translate(744,350)"><path d="M-40,-10 L-40,14 A40,14 0 0,0 40,14 L40,-10 Z" fill="#162638" stroke="#38bdf8" stroke-width="2.2"/><ellipse cx="0" cy="-10" rx="40" ry="14" fill="#1b3149" stroke="#38bdf8" stroke-width="2.2"/><line x1="-22" y1="-13" x2="-6" y2="-7" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/><line x1="-6" y1="-13" x2="-22" y2="-7" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/><line x1="6" y1="-13" x2="22" y2="-7" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/><line x1="22" y1="-13" x2="6" y2="-7" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/><circle cx="-18" cy="12" r="2.2" fill="#34d399"/><circle cx="-10" cy="13.5" r="2.2" fill="#38bdf8"/></g>
+<text x="744" y="392" text-anchor="middle" fill="#f1f5f9" font-family="DejaVu Sans, sans-serif" font-size="14.5" font-weight="700">Router2</text>
+<text x="744" y="410" text-anchor="middle" fill="#8ca2be" font-family="DejaVu Sans Mono, monospace" font-size="11.5">ISR4331</text>
+<g transform="translate(744,718)"><path d="M-40,-10 L-40,14 A40,14 0 0,0 40,14 L40,-10 Z" fill="#262119" stroke="#f59e0b" stroke-width="2.2"/><ellipse cx="0" cy="-10" rx="40" ry="14" fill="#1b3149" stroke="#f59e0b" stroke-width="2.2"/><line x1="-22" y1="-13" x2="-6" y2="-7" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/><line x1="-6" y1="-13" x2="-22" y2="-7" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/><line x1="6" y1="-13" x2="22" y2="-7" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/><line x1="22" y1="-13" x2="6" y2="-7" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/><circle cx="-18" cy="12" r="2.2" fill="#34d399"/><circle cx="-10" cy="13.5" r="2.2" fill="#38bdf8"/></g>
+<text x="744" y="760" text-anchor="middle" fill="#f1f5f9" font-family="DejaVu Sans, sans-serif" font-size="14.5" font-weight="700">Router3</text>
+<text x="744" y="778" text-anchor="middle" fill="#8ca2be" font-family="DejaVu Sans Mono, monospace" font-size="11.5">ISR4331</text>
+<g transform="translate(1090,326)"><rect x="-22" y="-24" width="44" height="12" rx="2.5" fill="#162638" stroke="#34d399" stroke-width="1.9"/><line x1="-15" y1="-18" x2="2" y2="-18" stroke="#34d399" stroke-width="1.4" opacity="0.65"/><circle cx="13" cy="-18" r="2.2" fill="#34d399"/><rect x="-22" y="-8" width="44" height="12" rx="2.5" fill="#162638" stroke="#34d399" stroke-width="1.9"/><line x1="-15" y1="-2" x2="2" y2="-2" stroke="#34d399" stroke-width="1.4" opacity="0.65"/><circle cx="13" cy="-2" r="2.2" fill="#34d399"/><rect x="-22" y="8" width="44" height="12" rx="2.5" fill="#162638" stroke="#34d399" stroke-width="1.9"/><line x1="-15" y1="14" x2="2" y2="14" stroke="#34d399" stroke-width="1.4" opacity="0.65"/><circle cx="13" cy="14" r="2.2" fill="#34d399"/></g>
+<text x="1090" y="376" text-anchor="middle" fill="#d1fae5" font-family="DejaVu Sans, sans-serif" font-size="15.5" font-weight="700">Server0</text>
+<text x="1090" y="397" text-anchor="middle" fill="#6ee7b7" font-family="DejaVu Sans Mono, monospace" font-size="12.5">DNS / DHCP / Web</text>
+<g><rect x="978.0" y="416.0" width="224" height="24" rx="12.0" fill="#23151d" stroke="#fb7185" stroke-width="1.5"/><text x="1090" y="431.9" text-anchor="middle" fill="#fda4af" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" font-weight="700">Deny SSH/22 from SALES</text></g>
+<g transform="translate(980,718)"><rect x="-42" y="-20" width="84" height="40" rx="6" fill="#17253d" stroke="#60a5fa" stroke-width="2.2"/><line x1="-28" y1="-7" x2="26" y2="-7" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/><polyline points="20,-12 27,-7 20,-2" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="28" y1="0" x2="-26" y2="0" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/><polyline points="-20,-5 -27,0 -20,5" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-30" y="8" width="6" height="5" rx="1" fill="#60a5fa" opacity="0.75"/><rect x="-20" y="8" width="6" height="5" rx="1" fill="#60a5fa" opacity="0.75"/><rect x="-10" y="8" width="6" height="5" rx="1" fill="#60a5fa" opacity="0.75"/><rect x="0" y="8" width="6" height="5" rx="1" fill="#60a5fa" opacity="0.75"/><rect x="10" y="8" width="6" height="5" rx="1" fill="#60a5fa" opacity="0.75"/><rect x="20" y="8" width="6" height="5" rx="1" fill="#60a5fa" opacity="0.75"/></g>
+<text x="980" y="760" text-anchor="middle" fill="#dbeafe" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Switch2</text>
+<text x="980" y="778" text-anchor="middle" fill="#93c5fd" font-family="DejaVu Sans Mono, monospace" font-size="11">AAA / Mgmt</text>
+<g transform="translate(1182,668)"><rect x="-22" y="-24" width="44" height="12" rx="2.5" fill="#162638" stroke="#60a5fa" stroke-width="1.9"/><line x1="-15" y1="-18" x2="2" y2="-18" stroke="#60a5fa" stroke-width="1.4" opacity="0.65"/><circle cx="13" cy="-18" r="2.2" fill="#38bdf8"/><rect x="-22" y="-8" width="44" height="12" rx="2.5" fill="#162638" stroke="#60a5fa" stroke-width="1.9"/><line x1="-15" y1="-2" x2="2" y2="-2" stroke="#60a5fa" stroke-width="1.4" opacity="0.65"/><circle cx="13" cy="-2" r="2.2" fill="#38bdf8"/><rect x="-22" y="8" width="44" height="12" rx="2.5" fill="#162638" stroke="#60a5fa" stroke-width="1.9"/><line x1="-15" y1="14" x2="2" y2="14" stroke="#60a5fa" stroke-width="1.4" opacity="0.65"/><circle cx="13" cy="14" r="2.2" fill="#38bdf8"/></g>
+<text x="1182" y="714" text-anchor="middle" fill="#dbeafe" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700">TACACS+ Server</text>
+<text x="1182" y="732" text-anchor="middle" fill="#fde68a" font-family="DejaVu Sans Mono, monospace" font-size="11">&lt;REDACTED_KEY&gt;</text>
+<g transform="translate(1182,778)"><rect x="-22" y="-24" width="44" height="12" rx="2.5" fill="#162638" stroke="#60a5fa" stroke-width="1.9"/><line x1="-15" y1="-18" x2="2" y2="-18" stroke="#60a5fa" stroke-width="1.4" opacity="0.65"/><circle cx="13" cy="-18" r="2.2" fill="#34d399"/><rect x="-22" y="-8" width="44" height="12" rx="2.5" fill="#162638" stroke="#60a5fa" stroke-width="1.9"/><line x1="-15" y1="-2" x2="2" y2="-2" stroke="#60a5fa" stroke-width="1.4" opacity="0.65"/><circle cx="13" cy="-2" r="2.2" fill="#34d399"/><rect x="-22" y="8" width="44" height="12" rx="2.5" fill="#162638" stroke="#60a5fa" stroke-width="1.9"/><line x1="-15" y1="14" x2="2" y2="14" stroke="#60a5fa" stroke-width="1.4" opacity="0.65"/><circle cx="13" cy="14" r="2.2" fill="#34d399"/></g>
+<text x="1182" y="824" text-anchor="middle" fill="#dbeafe" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700">Syslog Server1</text>
+<text x="1182" y="842" text-anchor="middle" fill="#93c5fd" font-family="DejaVu Sans Mono, monospace" font-size="11">UDP/514 Logs</text>
+<g transform="translate(1626,316)"><path d="M-40,-10 L-40,14 A40,14 0 0,0 40,14 L40,-10 Z" fill="#291822" stroke="#fb7185" stroke-width="2.2"/><ellipse cx="0" cy="-10" rx="40" ry="14" fill="#1b3149" stroke="#fb7185" stroke-width="2.2"/><line x1="-22" y1="-13" x2="-6" y2="-7" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/><line x1="-6" y1="-13" x2="-22" y2="-7" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/><line x1="6" y1="-13" x2="22" y2="-7" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/><line x1="22" y1="-13" x2="6" y2="-7" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/><circle cx="-18" cy="12" r="2.2" fill="#34d399"/><circle cx="-10" cy="13.5" r="2.2" fill="#38bdf8"/></g>
+<text x="1626" y="359" text-anchor="middle" fill="#ffe4e6" font-family="DejaVu Sans, sans-serif" font-size="15.5" font-weight="700">EDGE-ROUTER</text>
+<text x="1626" y="378" text-anchor="middle" fill="#fda4af" font-family="DejaVu Sans Mono, monospace" font-size="12">ISR4331 | PAT/NAT</text>
+<g><rect x="1483.0" y="395.0" width="286" height="26" rx="13.0" fill="#25151e" stroke="#fb7185" stroke-width="1.5"/><text x="1626" y="412.0" text-anchor="middle" fill="#fecdd3" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.5" font-weight="700">Standard ACL 10 (NAT Overload)</text></g>
+<g><rect x="1550.0" y="452.0" width="152" height="24" rx="12.0" fill="#0e151f" stroke="#fb7185" stroke-width="1.5"/><text x="1626" y="468.0" text-anchor="middle" fill="#fda4af" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.5" font-weight="700">203.0.113.0/30</text></g>
+<g transform="translate(1626,540)"><path d="M-40,-10 L-40,14 A40,14 0 0,0 40,14 L40,-10 Z" fill="#241925" stroke="#fb7185" stroke-width="2.2"/><ellipse cx="0" cy="-10" rx="40" ry="14" fill="#1b3149" stroke="#fb7185" stroke-width="2.2"/><line x1="-22" y1="-13" x2="-6" y2="-7" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/><line x1="-6" y1="-13" x2="-22" y2="-7" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/><line x1="6" y1="-13" x2="22" y2="-7" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/><line x1="22" y1="-13" x2="6" y2="-7" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/><circle cx="-18" cy="12" r="2.2" fill="#34d399"/><circle cx="-10" cy="13.5" r="2.2" fill="#38bdf8"/></g>
+<text x="1626" y="582" text-anchor="middle" fill="#ffe4e6" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">ISP-ROUTER</text>
+<text x="1626" y="601" text-anchor="middle" fill="#fda4af" font-family="DejaVu Sans Mono, monospace" font-size="11.5">Simulated WAN</text>
+<g><rect x="1546.0" y="638.0" width="160" height="24" rx="12.0" fill="#0e151f" stroke="#fb7185" stroke-width="1.5"/><text x="1626" y="654.0" text-anchor="middle" fill="#fda4af" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.5" font-weight="700">198.51.100.0/24</text></g>
+<g transform="translate(1626,738)"><circle cx="0" cy="-2" r="28" fill="#1d1824" stroke="#fb7185" stroke-width="2.2"/><ellipse cx="0" cy="-2" rx="13" ry="28" fill="none" stroke="#fb7185" stroke-width="1.6" opacity="0.8"/><line x1="-27" y1="-2" x2="27" y2="-2" stroke="#fb7185" stroke-width="1.5" opacity="0.75"/><line x1="-23" y1="-14" x2="23" y2="-14" stroke="#fb7185" stroke-width="1.2" opacity="0.6"/><line x1="-23" y1="10" x2="23" y2="10" stroke="#fb7185" stroke-width="1.2" opacity="0.6"/></g>
+<text x="1626" y="796" text-anchor="middle" fill="#ffe4e6" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">External Web Server</text>
+<text x="1626" y="816" text-anchor="middle" fill="#fda4af" font-family="DejaVu Sans Mono, monospace" font-size="11.5">RFC 5737 Target</text>
+<g><rect x="534.0" y="308.0" width="128" height="24" rx="12.0" fill="#0d1a26" stroke="#38bdf8" stroke-width="1.5"/><text x="598" y="323.9" text-anchor="middle" fill="#7dd3fc" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" font-weight="700">ACL: SALES_IN</text></g>
+<g><rect x="511.0" y="674.0" width="174" height="24" rx="12.0" fill="#1e1a12" stroke="#f59e0b" stroke-width="1.5"/><text x="598" y="689.7" text-anchor="middle" fill="#fcd34d" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.5" font-weight="700">ZPF: ZF-MGR-TO-TRANSIT</text></g>
+<g><rect x="668.0" y="452.0" width="152" height="24" rx="12.0" fill="#0f1723" stroke="#64748b" stroke-width="1.5"/><text x="744" y="467.9" text-anchor="middle" fill="#cbd5e1" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" font-weight="700">Internal /30 Transit</text></g>
+<g><rect x="985.0" y="498.0" width="210" height="24" rx="12.0" fill="#0f1723" stroke="#64748b" stroke-width="1.5"/><text x="1090" y="514.0" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.5" font-weight="700">Routed Core -> WAN Edge</text></g>
+<g><rect x="824.0" y="311.0" width="84" height="22" rx="11.0" fill="#0f1f1c" stroke="#34d399" stroke-width="1.5"/><text x="866" y="325.7" text-anchor="middle" fill="#6ee7b7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.5" font-weight="700">DMZ</text></g>
+<g><rect x="824.0" y="679.0" width="84" height="22" rx="11.0" fill="#111b2e" stroke="#60a5fa" stroke-width="1.5"/><text x="866" y="693.7" text-anchor="middle" fill="#93c5fd" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.5" font-weight="700">AAA</text></g>
+
+    <!-- Bottom Policy Legend Strip -->
+    <rect x="64" y="896" width="1792" height="122" rx="14" fill="#131b26" stroke="#223044" stroke-width="1.6"/>
+    <line x1="661" y1="916" x2="661" y2="998" stroke="#223044" stroke-width="1.4"/>
+    <line x1="1258" y1="916" x2="1258" y2="998" stroke="#223044" stroke-width="1.4"/>
+
+    <!-- Col 1: SALES_IN -->
+    <circle cx="98" cy="931" r="6" fill="#38bdf8"/>
+    <text x="114" y="936" fill="#e2f2fe" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14.5" font-weight="700">SALES_IN (Extended ACL)</text>
+    <text x="98" y="964" fill="#9eb3ca" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="13.5">Deny SALES -&gt; MANAGERS (192.168.2.0/24)</text>
+    <text x="98" y="987" fill="#9eb3ca" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="13.5">Deny Router Transit /30  |  Deny SSH/22 to Server0</text>
+
+    <!-- Col 2: ZF-MGR-TO-TRANSIT -->
+    <circle cx="695" cy="931" r="6" fill="#f59e0b"/>
+    <text x="711" y="936" fill="#fef3c7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14.5" font-weight="700">ZF-MGR-TO-TRANSIT (ZPF)</text>
+    <text x="695" y="964" fill="#9eb3ca" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="13.5">Inspect HTTP / HTTPS / DNS / ICMP / DHCP (bootps)</text>
+    <text x="695" y="987" fill="#9eb3ca" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="13.5">Explicitly drop all other traffic via class-default</text>
+
+    <!-- Col 3: Credential Hygiene -->
+    <circle cx="1292" cy="931" r="6" fill="#34d399"/>
+    <text x="1308" y="936" fill="#d1fae5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14.5" font-weight="700">Credential Hygiene (OPSEC)</text>
+    <text x="1292" y="964" fill="#9eb3ca" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="13.5">TACACS+ shared key &amp; local admin credentials redacted</text>
+    <text x="1292" y="987" fill="#6ee7b7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13">(&lt;REDACTED&gt; | RFC 5737 external placeholders)</text>
+    
+
+    <text x="64" y="1044" fill="#5b718a" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12">CISCO PACKET TRACER ENTERPRISE LAB ARCHITECTURE</text>
+    <text x="1856" y="1044" text-anchor="end" fill="#5b718a" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12">PURE INLINE SVG | ZERO JAVASCRIPT | ZERO EXTERNAL ASSETS</text>
+    
+</svg>
+</body>
+</html>
