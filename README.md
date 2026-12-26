@@ -82,3 +82,40 @@ Add the following sanitized artifacts after final canvas cleanup (see [`assets/R
 Authentic lab build capture with TACACS+ shared key and local fallback credentials redacted prior to publication.
 
 ![Original Packet Tracer Topology - Redacted](assets/topology-redacted.png)
+
+---
+
+## Phase 2: SDN Network Controller Integration
+
+To demonstrate Software-Defined Networking (SDN) visibility alongside the existing ZPF, ACL, and AAA/TACACS+ controls, a Cisco Packet Tracer Network Controller (`PT-Controller0`) was integrated into the isolated lab management layer.
+
+### Architecture and Placement
+- **Controller Host:** `PT-Controller0` placed in the dedicated Management/AAA zone attached to `Switch2` (`G0/2`).
+- **Addressing:** Static IP `192.168.6.50/24`, default gateway `192.168.6.1`.
+- **Credential Hygiene:** CLI discovery credentials were configured using local placeholder references only (`<REDACTED_CLI_USER>`, `<REDACTED_CLI_PASS>`, `<REDACTED_ENABLE_SECRET>`). No real passwords or shared keys appear in documentation or screenshots.
+
+### CDP/CLI Discovery Results (`Enterprise-Scan`)
+The `Enterprise-Scan` and `new_device_detection` discovery jobs completed cleanly over the internal management and transit paths. All four internal infrastructure devices transitioned to **Managed**, while the untrusted external `ISP-ROUTER` (`203.0.113.1`, RFC 5737) accurately returned **Unreachable**:
+
+| Hostname | Type | Management / Transit IP | Collection Status |
+| :--- | :--- | :--- | :--- |
+| `Router3` | Router | `192.168.6.1` | Managed |
+| `Switch2` | Switch | `192.168.6.2` | Managed |
+| `Router2` | Router | `192.168.4.1` | Managed |
+| `EDGE-ROUTER` | Router | `203.0.113.2` | Managed |
+| `ISP-ROUTER` (external) | Router | `203.0.113.1` | Unreachable |
+
+### Production Hardening and Binary Policy
+- **HTTP vs. HTTPS:** The simulated lab controller GUI ran on HTTP inside an isolated Packet Tracer environment. Production deployments must enforce HTTPS/TLS, separate controller API/discovery credentials from local device fallback logins, and restrict Management Plane access by dedicated VLAN and ACL.
+- **Local Binary Policy:** Packet Tracer binary project files (PKT/PKA) remain strictly local and are excluded from this repository.
+
+### Phase 2 Screenshots (Sanitized)
+
+#### 1. Controller Dashboard Before Discovery (0% Health Level)
+![SDN Controller Dashboard Before Discovery](assets/sdn/sdn-dashboard-before.png)
+
+#### 2. Discovery Jobs Complete (`Enterprise-Scan` & `new_device_detection`)
+![SDN Discovery Jobs Complete](assets/sdn/sdn-discovery-complete.png)
+
+#### 3. Managed Device Inventory (4 Managed, External ISP Unreachable)
+![SDN Managed Devices Inventory](assets/sdn/sdn-managed-devices.png)
