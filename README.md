@@ -119,3 +119,48 @@ The `Enterprise-Scan` and `new_device_detection` discovery jobs completed cleanl
 
 #### 3. Managed Device Inventory (4 Managed, External ISP Unreachable)
 ![SDN Managed Devices Inventory](assets/sdn/sdn-managed-devices.png)
+
+---
+
+## Phase 2.1: Live Health Telemetry, QoS Policy Push & AAA Verification
+
+Following initial discovery, live controller telemetry, Southbound device inventory, zero-touch QoS provisioning, and AAA separation-of-duties enforcement were verified directly on `Router3`.
+
+### Live Health Dashboard Jump
+- **Baseline (Pre-Discovery):** `0%` health across empty host and device widgets.
+- **Post-Discovery Telemetry:** **Hosts: 8** (`87%` Ping succeeded, `12%` Ping failed) and **Network Devices: 5** (`80%` Managed across the 4 internal devices, `20%` Unmanaged external `ISP-ROUTER`).
+
+### Router3 Live Inventory Pull (Southbound API)
+Inspecting the `Update Network Device` record confirmed `PT-Controller0` pulled full hardware, software, and neighbor state over its Southbound session:
+- **Device:** `Router3` (`192.168.6.1`), Platform `ISR4300` / Product `ISR4331`, IOS `15.4`
+- **Interfaces & Status:** `9` interfaces, Collection Status `Managed`, Reachability Status `Reachable`
+- **Mapped Neighbors (`5`):** `Switch` (`GigabitEthernet0/1`), `Router2` (`192.168.3.1`), `EDGE-ROUTER` (`192.168.5.2`), `Switch2` (`192.168.6.2`), and `Laptop0` (`192.168.8.2`)
+
+### Zero-Touch QoS Policy Push
+Configured directly in the controller GUI with zero manual router CLI edits:
+- **Scope:** `lab_r3` bound to `Router3` (`192.168.6.1`)
+- **Policy:** `web_priority` set to Relevance Level **`Business-Relevant`** for protocol **`HTTPS`** on Scope `lab_r3`
+
+### AAA/TACACS+ Separation of Duties Verification
+- **Console Access (`line con 0`):** Retains local emergency recovery fallback (`localadmin`) for break-glass access when centralized AAA is bypassed or unreachable.
+- **Remote VTY/SSH (`ssh -l netadmin 192.168.6.1`):** Enforces centralized **TACACS+** authentication (`netadmin`) verified interactively from `Laptop0`.
+
+### Southbound CLI Proof (`Router3`)
+Running `show policy-map` and `show class-map` directly over the TACACS+-authenticated SSH session confirmed `PT-Controller0` provisioned QoS objects automatically:
+- `Policy Map PT_CONTROLLER_QUEUING_OUT` -> Class `Business-Relevant`: `Bandwidth remaining 61 (%) Max Threshold 64 (packets)`
+- `Policy Map PT_CONTROLLER_MARKING_IN` -> Class `Business-Relevant`: `set ip dscp ef`
+- `Class Map match-any Business-Relevant (id 4)` -> `Match protocol HTTPS`
+
+### Phase 2.1 Screenshots (Sanitized)
+
+#### 1. Health Dashboard After Discovery (Hosts 8 / 87%, Devices 5 / 80% Managed)
+![SDN Controller Health Dashboard After Discovery](assets/sdn/sdn-dashboard-after.png)
+
+#### 2. Router3 Live Inventory via Southbound API
+![Router3 Live Inventory via Southbound API](assets/sdn/sdn-router3-inventory.png)
+
+#### 3. Zero-Touch QoS Policy Push (`lab_r3` -> `web_priority` / HTTPS)
+![SDN QoS Scope and Policy Push](assets/sdn/sdn-qos-policy.png)
+
+#### 4. Router3 Southbound QoS CLI Proof via TACACS+ SSH
+![Router3 Southbound QoS CLI Proof via TACACS+ SSH](assets/sdn/sdn-southbound-cli-proof.png)
