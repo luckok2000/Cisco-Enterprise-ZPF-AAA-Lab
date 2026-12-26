@@ -76,9 +76,9 @@ Add the following sanitized artifacts after final canvas cleanup (see [`assets/R
 ## Visual Architecture
 
 ### 1. Clean Vector Overview (Sanitized)
-[assets/cisco-zpf-topology-4k.png]
+![Cisco Enterprise ZPF and AAA Topology](assets/cisco-zpf-topology-4k.png)
 
 ### 2. Original Cisco Packet Tracer Topology (OPSEC-Redacted)
 Authentic lab build capture with TACACS+ shared key and local fallback credentials redacted prior to publication.
 
-[assets/topology-redacted.png]
+![Original Packet Tracer Topology - Redacted](assets/topology-redacted.png)
