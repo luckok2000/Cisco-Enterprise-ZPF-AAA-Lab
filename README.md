@@ -164,3 +164,49 @@ Running `show policy-map` and `show class-map` directly over the TACACS+-authent
 
 #### 4. Router3 Southbound QoS CLI Proof via TACACS+ SSH
 ![Router3 Southbound QoS CLI Proof via TACACS+ SSH](assets/sdn/sdn-southbound-cli-proof.png)
+
+---
+
+## Phase 2.2: Cyber Observer Integration, Discovery & CVE Simulation
+
+![Phase 2.2 Cyber Observer Architecture Banner](assets/cyberobserver/phase2_2_banner.png)
+
+To add continuous visibility and simulated vulnerability alerting alongside ZPF, AAA/TACACS+, and the SDN Controller, a dual-NIC **`PT-CyberObserver0`** appliance was deployed on Dec 27, 2026 inside the `Switch2` management/control zone behind the ZPF (kept out of the DMZ).
+
+### Dual-NIC Placement & Interface Configuration
+- **`GigabitEthernet0` (Management):** `192.168.6.250/24`, default gateway `192.168.6.1` (`Switch2` management VLAN).
+- **`GigabitEthernet1` (Monitored User Segment):** `192.168.1.250/24` connected to `Switch0` (`SALES`), no secondary default gateway.
+- **Packet Tracer Note:** PT's default gateway warning requires assigning the default gateway explicitly to the management interface (`GigabitEthernet0`) rather than the monitored user-segment NIC.
+
+### 10-Device Live Discovery (`Enterprise-Mgmt` + `internal_health_check`)
+The `Enterprise-Mgmt` discovery profile and `internal_health_check` scan enumerated **10 live devices across 3 subnets** (`192.168.6.0/24`, `192.168.4.0/24`, and `192.168.1.0/24`):
+
+| Hostname | Model / Type | IP Address | Software / IOS Version |
+| :--- | :--- | :--- | :--- |
+| `Router3` | `ISR4331` | `192.168.6.1` | IOS `15.4` |
+| `Switch2` | `2960-24TT` | `192.168.6.2` | IOS `15.0` |
+| `Server1` | `Server-PT` | `192.168.6.10` | Simulated server |
+| `TacAcs` | `Server-PT` | `192.168.6.9` | Simulated server |
+| `NetworkController` | `NetworkController` | `192.168.6.50` | Controller |
+| `Router2` | `ISR4331` | `192.168.4.1` | IOS `15.4` |
+| `PC1` | `PC-PT` | `192.168.1.100` | Endpoint |
+| `PC2` | `PC-PT` | `192.168.1.102` | Endpoint |
+| `PC3` | `PC-PT` | `192.168.1.101` | Endpoint |
+| `Printer0` | `Printer-PT` | `192.168.1.50` | Network printer |
+
+### Live Vulnerability Simulation Test (`CVE-TEST-2026-0001`)
+To prove alert correlation end-to-end, a clearly labeled **lab simulation entry** was added to the Cyber Observer Vulnerability Database:
+- **CVE ID:** `CVE-TEST-2026-0001` *(lab simulation only, not a real CVE identifier)*
+- **Match Criteria:** Device Model `ISR4331`, Firmware/IOS Version `15.4`, **Severity `5` (High)**
+- **Verified Alerts:** Both **`Router3` (`192.168.6.1`)** and **`Router2` (`192.168.4.1`)** triggered live **Severity `5`** alerts on the **Network Vulnerabilities** dashboard.
+
+### Phase 2.2 Screenshots (Sanitized)
+
+#### 1. Final Topology with Dual-NIC `PT-CyberObserver0` (OPSEC-Redacted)
+![Phase 2.2 Cyber Observer Topology - Redacted](assets/cyberobserver/phase2_2_cyberobserver_topology.png)
+
+#### 2. Network Device 10-Device Discovery Table
+![Phase 2.2 Cyber Observer 10-Device Inventory](assets/cyberobserver/phase2_2_cyberobserver_inventory.png)
+
+#### 3. Network Vulnerabilities Dashboard (`Router3` & `Router2` Severity 5 Alerts)
+![Phase 2.2 Cyber Observer Vulnerability Alerts](assets/cyberobserver/phase2_2_cyberobserver_vulns.png)
