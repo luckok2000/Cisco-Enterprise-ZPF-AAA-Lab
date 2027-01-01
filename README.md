@@ -62,16 +62,6 @@ Stateful firewall policy applied between the `MANAGERS` zone and the `TRANSIT` z
 - **Policy Matrix:** [`docs/POLICY_MATRIX.md`](docs/POLICY_MATRIX.md)
 - **Topology Asset Instructions:** [`assets/README.md`](assets/README.md)
 
-## Placeholders for Publication
-
-Add the following sanitized artifacts after final canvas cleanup (see [`assets/README.md`](assets/README.md)):
-
-- `assets/topology-redacted.png` (redacted Packet Tracer topology diagram with key labels removed and minor label overlap cleaned up)
-- Optional sanitized CLI verification outputs:
-  - `show policy-map type inspect zone-pair sessions`
-  - `show access-lists`
-  - `show ip nat translations`
-  - `show logging` (confirming Syslog delivery to `Server0` with no credential strings)
 
 ## Visual Architecture
 
